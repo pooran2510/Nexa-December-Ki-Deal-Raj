@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>December Ki Deal | NEXA Rajasthan Savings Calculator</title>
+<meta name="claude:search" content="A mobile-friendly savings calculator for December 2026 car offers on NEXA models in Rajasthan. Pick a model, variant and colour type to see ex-showroom price, December offers, effective price with and without exchange, and what buying in January would cost instead. Navy and gold look with a countdown timer, like a dealership year-end deal page.">
+<style>
+:root{--navy:#0b1630;--navy2:#13244d;--gold:#c8a45c;--gold2:#e6c98a;--ink:#101828;--mut:#667085;--bg:#f4f5f8;--card:#fff;--ok:#067647;--bad:#b42318;--line:#e4e7ec}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em}
+header.top b{color:var(--gold2);font-size:16px;letter-spacing:.2em}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:32px 20px 38px;text-align:center}
+.hero small{color:var(--gold2);letter-spacing:.2em;font-size:11px}
+.hero h1{font-size:38px;margin:8px 0 6px;font-weight:800;line-height:1.1}
+.hero h1 span{color:var(--gold2)}
+.hero .en{font-size:13px;letter-spacing:.25em;color:var(--gold2);text-transform:uppercase;margin-bottom:10px}
+.e2{font-size:12px;opacity:.8}
+.hero .sub{font-size:16px;color:#dbe3f5;margin-bottom:12px}
+.hero p.intro{max-width:520px;margin:0 auto 16px;font-size:14px;color:#c3cde6}
+.deadline{font-size:12px;color:#c3cde6;margin-bottom:8px}
+.timer{display:inline-flex;gap:8px;margin:4px 0 18px}
+.timer div{background:rgba(255,255,255,.08);border:1px solid rgba(200,164,92,.4);border-radius:10px;padding:8px 10px;min-width:58px}
+.timer b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.timer i{font-style:normal;font-size:10px;color:var(--gold2);letter-spacing:.1em}
+.btn{display:inline-block;background:var(--gold);color:#1a1405;font-weight:700;border-radius:999px;padding:13px 26px;font-size:15px;text-decoration:none}
+</style>
+<header class="top"><b>NEXA</b><span>SUPER SAVER · DECEMBER 2026</span></header>
+<section class="hero">
+  <small>RAJASTHAN</small>
+  <h1>December <span>Ki Deal</span></h1>
+  <div class="sub">Saal ka aakhri mauka, bachat ka sabse bada dhamaka</div>
+  <p class="intro">Get the year's highest savings and the best exchange bonus, only in December.</p>
+  <div class="deadline">December prices &amp; offers end on 31 December. Time left: ⏳</div>
+  <div class="timer" aria-label="December offers end in">
+    
+    <div><b id="td">00</b><i>DAYS</i></div><div><b id="th">00</b><i>HRS</i></div><div><b id="tm">00</b><i>MIN</i></div><div><b id="ts">00</b><i>SEC</i></div>
+  </div>
+  <div><a class="btn" href="#calc">Calculate my savings →</a></div>
+</section>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:18px 14px 10px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px}
+.step span{background:var(--navy);color:var(--gold2);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tiles.vt{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.tile{border:1.5px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center;font-weight:600;cursor:pointer;background:#fff;font-size:15px;font-family:inherit;color:var(--ink)}
+.tile small{display:block;font-weight:400;color:var(--mut);font-size:11px;margin-top:2px}
+.tile.v{text-align:left;font-size:13px;padding:11px}
+.tile.sel{border-color:var(--gold);background:#fbf6ea;box-shadow:0 0 0 2px rgba(200,164,92,.35)}
+.gh{font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:700;margin:14px 0 8px}
+.gh:first-child{margin-top:0}
+.hint{color:var(--mut);font-size:13px}
+</style>
+<main id="calc">
+  <div class="card">
+    <div class="step"><span>1</span>Choose your car</div>
+    <div class="tiles" id="models"></div>
+  </div>
+  <div class="card">
+    <div class="step"><span>2</span>Choose your variant</div>
+    <div id="variants"><div class="hint">Select a car first.</div></div>
+  </div>
+  <div class="card hidden" id="colorCard">
+    <div class="step"><span>3</span>Choose your colour type</div>
+    <div class="tiles" id="colors"></div>
+  </div>
+</main>
+
+<style>
+#result{max-width:760px;margin:0 auto;padding:0 14px}
+.big{background:var(--navy);color:#fff;border-radius:16px;padding:20px 16px;text-align:center;margin-bottom:16px}
+.big small{color:var(--gold2);letter-spacing:.12em;font-size:11px}
+.big .n{font-size:38px;font-weight:800;color:var(--gold2);margin:4px 0}
+.big .t{font-size:13px;color:#c3cde6}
+.big .t2{font-size:12px;color:#c3cde6;margin-top:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row:last-child{border:0}
+.row.sum{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;margin-top:4px}
+.good b{color:var(--ok)}.warn b{color:var(--bad)}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p.s{font-size:12px;color:var(--mut);margin-bottom:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.cmp>div{border-radius:12px;padding:12px;font-size:12px}
+.cmp .dec{background:#ecfdf3;border:1px solid #abefc6}.cmp .jan{background:#fef3f2;border:1px solid #fecdca}
+.cmp b{display:block;font-size:17px;margin:2px 0 8px}
+.cmp b:last-child{margin-bottom:0}
+.tabs{display:flex;background:#e9ecf3;border-radius:999px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;padding:11px 8px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;font-family:inherit}
+.tabs button small{font-weight:400;font-size:11px}
+.tabs button.on{background:var(--navy);color:var(--gold2)}
+table.pt{min-width:0;font-size:13px}
+.pt th{background:none;font-size:12px;border-bottom:1.5px solid var(--ink)}
+.pt th.d{color:var(--ok)}.pt th.j{color:var(--bad)}
+.pt td:nth-child(n+2),.pt th:nth-child(n+2){text-align:right;width:27%}
+.pt tr.sum td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;background:#f9fafb}
+.pt td.neg{color:var(--ok)}.pt td.pos{color:var(--bad)}
+.share .wa{display:block;text-align:center;background:#25d366;color:#052e16;font-weight:700;border-radius:999px;padding:13px;text-decoration:none;margin:10px 0 8px}
+.share .cp{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.mp{white-space:pre-wrap;font:12px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;background:#f9fafb;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px;color:var(--mut)}
+.hidden{display:none}
+</style>
+<div id="result" class="hidden">
+  <div class="tabs" role="tablist"><button id="tabEx" role="tab">With exchange</button><button id="tabNo" role="tab">Without exchange</button></div>
+  <div class="big">
+    <small>TOTAL SAVINGS BY BUYING IN DECEMBER</small>
+    <div class="n" id="mTotal">₹0</div>
+    <div class="t" id="mName"></div>
+  </div>
+  <div class="card">
+    <h3 id="cmpH">Dec'26 vs Jan'27 offers</h3>
+    <p class="s">January 2027 figures are tentative and indicative.</p>
+    <table class="pt" id="pt"></table>
+  </div>
+  <div class="card warn">
+    <h3>⚠️ What waiting till January costs</h3>
+    <p class="s">Tentative and indicative for January 2027</p>
+    <div id="janRows"></div>
+  </div>
+  <div class="card share">
+    <h3>📲 Share with customer</h3>
+    <a id="wa" class="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+    <button id="cp" class="cp" type="button">Copy message</button>
+    <pre id="msgPrev" class="mp"></pre>
+  </div>
+</div>
+
+<style>
+ol.why{padding-left:20px}ol.why li{margin:8px 0;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+details.card summary{font-weight:700;cursor:pointer}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:560px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{background:#eef1f7;font-size:11px}
+tr.mh td{background:#f9fafb;font-weight:700;text-align:left}
+footer{font-size:11px;color:var(--mut);padding:0 18px calc(36px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.step .hint{font-weight:400;margin-left:4px}
+footer li{margin:5px 0 5px 16px}
+</style>
+<div class="wrap">
+  <div class="card">
+    <div class="step"><span>?</span>Why December? Five reasons</div>
+    <ol class="why">
+      <li><b>Year-end savings:</b> consumer, exchange and corporate benefits are at their highest.</li>
+      <li><b>Better exchange value:</b> January brings a lower exchange offer and a lower old-car value.</li>
+      <li><b>Prices expected to rise:</b> a price increase is expected in January 2027.</li>
+      <li><b>Offers reduce in January:</b> consumer and exchange benefits are tentatively lower from next month.</li>
+      <li><b>Registration cost goes up:</b> an increase of about ₹3,600 is expected in January.</li>
+    </ol>
+  </div>
+  <details class="card">
+    <summary>All variants at a glance (dealer quick view)</summary>
+    <div class="tw"><table id="qt"></table></div>
+  </details>
+</div>
+<footer>
+  <ul>
+    <li>December offers and prices are as per the Rajasthan NEXA benefit sheet for December 2026. January 2027 figures are tentative and indicative, and may change.</li>
+    <li>Total savings = reduction in offers + expected price increase + expected drop in exchange value + expected rise in registration cost, if the purchase moves from December to January.</li>
+    <li>Old-car value drop is an estimate; actual exchange value depends on the condition of the car.</li>
+    <li>Offers are valid while stocks last. Please contact your NEXA dealer for final pricing.</li>
+    <li>This is a dealer-network tool, not an official Maruti Suzuki India Limited page.</li>
+  </ul>
+</footer>
+
+<script>
+const DEADLINE=new Date("2026-12-31T23:59:59+05:30");
+const REG=3600; // expected registration increase in Jan'27
+const PAGE_FALLBACK="https://claude.ai/artifact/NEbnfpxPf4FTUXiGpf9EzL";
+// when the page is opened on its own address (e.g. GitHub Pages) share that address; inside a preview frame use the fallback
+const PAGE_URL=(()=>{try{if(window.top===window&&/^https?:/.test(location.href))return location.href.split("#")[0].split("?")[0]}catch(e){}return PAGE_FALLBACK})();
+const COLOR_NAME={M:"Monotone",D:"Dual tone"};
+/* Per colour: x ex-showroom, A consumer, B exchange, C corporate (Dec); E,F,G = Jan consumer, exchange, corporate;
+   J price increase, K exchange value reduction, L registration; H,I effective price Dec w/o & with exchange; S,T same for Jan; M total savings */
+const MODELS={"Baleno":{"tag":"Hatchback","v":[{"n":"Delta 1.2 AGS","g":"Petrol","c":{"M":{"x":749900,"A":0,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":749900,"I":734900,"S":783500,"T":813500,"M":78600}}},{"n":"Zeta 1.2 AGS","g":"Petrol","c":{"M":{"x":849900,"A":0,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":849900,"I":834900,"S":883500,"T":913500,"M":78600}}},{"n":"Alpha 1.2 AGS","g":"Petrol","c":{"M":{"x":959900,"A":0,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":959900,"I":944900,"S":993500,"T":1023500,"M":78600}}},{"n":"Alpha (O) 1.2 AGS","g":"Petrol","c":{"M":{"x":999000,"A":0,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":999000,"I":984000,"S":1032600,"T":1062600,"M":78600}}},{"n":"Delta CNG 1.2 AGS","g":"CNG","c":{"M":{"x":842400.01,"A":0,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":842400.01,"I":827400.01,"S":876000.01,"T":906000.01,"M":78600}}},{"n":"Zeta CNG 1.2 AGS","g":"CNG","c":{"M":{"x":942400,"A":0,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":942400,"I":927400,"S":976000,"T":1006000,"M":78600}}},{"n":"Sigma 1.2 5MT","g":"Petrol","c":{"M":{"x":609900,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":594900,"I":579900,"S":643500,"T":673500,"M":93600}}},{"n":"Delta 1.2 5MT","g":"Petrol","c":{"M":{"x":699900,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":684900,"I":669900,"S":733500,"T":763500,"M":93600}}},{"n":"Zeta 1.2 5MT","g":"Petrol","c":{"M":{"x":799900.01,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":784900.01,"I":769900.01,"S":833500.01,"T":863500.01,"M":93600}}},{"n":"Alpha 1.2 5MT","g":"Petrol","c":{"M":{"x":909899.99,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":894899.99,"I":879899.99,"S":943499.99,"T":973499.99,"M":93600}}},{"n":"Alpha (O) 1.2 5MT","g":"Petrol","c":{"M":{"x":949900,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":934900,"I":919900,"S":983500,"T":1013500,"M":93600}}},{"n":"Delta CNG 1.2 5MT","g":"CNG","c":{"M":{"x":792400,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":777400,"I":762400,"S":826000,"T":856000,"M":93600}}},{"n":"Zeta CNG 1.2 5MT","g":"CNG","c":{"M":{"x":892400,"A":15000,"B":15000,"C":0,"E":0,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":877400,"I":862400,"S":926000,"T":956000,"M":93600}}}]},"Fronx":{"tag":"Compact SUV","v":[{"n":"Delta 1.2L AGS","g":"Petrol","c":{"M":{"x":829899.99,"A":0,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":829899.99,"I":814899.99,"S":863499.99,"T":883499.99,"M":68600}}},{"n":"Delta+ 1.2L AGS","g":"Petrol","c":{"M":{"x":869500,"A":0,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":869500,"I":854500,"S":903100,"T":923100,"M":68600}}},{"n":"Turbo Smart Hybrid Zeta 1.0L 6AT","g":"Turbo Smart Hybrid","c":{"M":{"x":1108900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":1101900,"I":1086900,"S":1142500,"T":1162500,"M":75600}}},{"n":"Turbo Smart Hybrid Alpha 1.0L 6AT","g":"Turbo Smart Hybrid","c":{"D":{"x":1207900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":1200900,"I":1185900,"S":1241500,"T":1261500,"M":75600},"M":{"x":1193900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":1186900,"I":1171900,"S":1227500,"T":1247500,"M":75600}}},{"n":"Sigma 1.2L 5MT","g":"Petrol","c":{"M":{"x":694900.01,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":687900.01,"I":672900.01,"S":728500.01,"T":748500.01,"M":75600}}},{"n":"Delta 1.2L 5MT","g":"Petrol","c":{"M":{"x":779900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":772900,"I":757900,"S":813500,"T":833500,"M":75600}}},{"n":"Delta+ 1.2L 5MT","g":"Petrol","c":{"M":{"x":819500.01,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":812500.01,"I":797500.01,"S":853100.01,"T":873100.01,"M":75600}}},{"n":"Turbo Smart Hybrid Delta+ 1.0L 5MT","g":"Turbo Smart Hybrid","c":{"M":{"x":901900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":894900,"I":879900,"S":935500,"T":955500,"M":75600}}},{"n":"Turbo Smart Hybrid Zeta 1.0L 5MT","g":"Turbo Smart Hybrid","c":{"M":{"x":980900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":973900,"I":958900,"S":1014500,"T":1034500,"M":75600}}},{"n":"Turbo Smart Hybrid Alpha 1.0L 5MT","g":"Turbo Smart Hybrid","c":{"D":{"x":1079900,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":1072900,"I":1057900,"S":1113500,"T":1133500,"M":75600},"M":{"x":1065899.99,"A":7000,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":1058899.99,"I":1043899.99,"S":1099499.99,"T":1119499.99,"M":75600}}},{"n":"Sigma CNG 1.2L 5MT","g":"CNG","c":{"M":{"x":798900,"A":0,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":798900,"I":783900,"S":832500,"T":852500,"M":68600}}},{"n":"Delta CNG 1.2L 5MT","g":"CNG","c":{"M":{"x":878900,"A":0,"B":15000,"C":0,"E":0,"F":10000,"G":0,"J":30000,"K":30000,"L":3600,"H":878900,"I":863900,"S":912500,"T":932500,"M":68600}}}]},"Grand Vitara":{"tag":"Mid-size SUV","v":[{"n":"Smart Hybrid Delta 1.5L 6AT","g":"Petrol","c":{"M":{"x":1349700,"A":40000,"B":75000,"C":15000,"E":15000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1294700,"I":1219700,"S":1358300,"T":1373300,"M":153600}}},{"n":"Smart Hybrid Zeta 1.5L 6AT","g":"Petrol","c":{"D":{"x":1535400.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1490400.01,"I":1415400.01,"S":1549000.01,"T":1564000.01,"M":148600},"M":{"x":1520000.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1475000.01,"I":1400000.01,"S":1533600.01,"T":1548600.01,"M":148600}}},{"n":"Smart Hybrid Alpha 1.5L 6AT","g":"Petrol","c":{"D":{"x":1685100,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1640100,"I":1565100,"S":1698700,"T":1713700,"M":148600},"M":{"x":1669700,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1624700,"I":1549700,"S":1683300,"T":1698300,"M":148600}}},{"n":"Smart Hybrid Zeta (O) 1.5L 6AT","g":"Petrol","c":{"D":{"x":1544500.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1499500.01,"I":1424500.01,"S":1558100.01,"T":1573100.01,"M":148600},"M":{"x":1524100,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1479100,"I":1404100,"S":1537700,"T":1552700,"M":148600}}},{"n":"Smart Hybrid Alpha (O) 1.5L 6AT","g":"Petrol","c":{"D":{"x":1689100,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1644100,"I":1569100,"S":1702700,"T":1717700,"M":148600},"M":{"x":1673700,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1628700,"I":1553700,"S":1687300,"T":1702300,"M":148600}}},{"n":"Smart Hybrid Alpha 4WD 1.5L 6AT","g":"Petrol","c":{"D":{"x":1820100,"A":30000,"B":75000,"C":15000,"E":15000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1775100,"I":1700100,"S":1828700,"T":1843700,"M":143600},"M":{"x":1804700,"A":30000,"B":75000,"C":15000,"E":15000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1759700,"I":1684700,"S":1813300,"T":1828300,"M":143600}}},{"n":"Smart Hybrid Alpha (O) 4WD 1.5L 6AT","g":"Petrol","c":{"D":{"x":1878000,"A":30000,"B":75000,"C":15000,"E":15000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1833000,"I":1758000,"S":1886600,"T":1901600,"M":143600},"M":{"x":1862600,"A":30000,"B":75000,"C":15000,"E":15000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1817600,"I":1742600,"S":1871200,"T":1886200,"M":143600}}},{"n":"Strong Hybrid Delta+ 1.5L CVT","g":"Strong Hybrid","c":{"M":{"x":1668300,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1578300,"I":1473300,"S":1691900,"T":1691900,"M":218600}}},{"n":"Strong Hybrid Zeta+ 1.5L CVT","g":"Strong Hybrid","c":{"D":{"x":1811999.99,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1721999.99,"I":1616999.99,"S":1835599.99,"T":1835599.99,"M":218600},"M":{"x":1796599.99,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1706599.99,"I":1601599.99,"S":1820199.99,"T":1820199.99,"M":218600}}},{"n":"Strong Hybrid Alpha+ 1.5L CVT","g":"Strong Hybrid","c":{"D":{"x":1970600,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1880600,"I":1775600,"S":1994200,"T":1994200,"M":218600},"M":{"x":1955200,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1865200,"I":1760200,"S":1978800,"T":1978800,"M":218600}}},{"n":"Strong Hybrid Zeta+ (O) 1.5L CVT","g":"Strong Hybrid","c":{"D":{"x":1870700.01,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1780700.01,"I":1675700.01,"S":1894300.01,"T":1894300.01,"M":218600},"M":{"x":1855300.01,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1765300.01,"I":1660300.01,"S":1878900.01,"T":1878900.01,"M":218600}}},{"n":"Strong Hybrid Alpha+ (O) 1.5L CVT","g":"Strong Hybrid","c":{"D":{"x":1977400,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1887400,"I":1782400,"S":2001000,"T":2001000,"M":218600},"M":{"x":1962000,"A":75000,"B":105000,"C":15000,"E":0,"F":50000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1872000,"I":1767000,"S":1985600,"T":1985600,"M":218600}}},{"n":"Smart Hybrid Sigma 1.5L 5MT","g":"Petrol","c":{"M":{"x":1076500,"A":46000,"B":75000,"C":15000,"E":20000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1015500,"I":940500,"S":1080100,"T":1095100,"M":154600}}},{"n":"Smart Hybrid Delta 1.5L 5MT","g":"Petrol","c":{"M":{"x":1214700,"A":40000,"B":75000,"C":15000,"E":15000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1159700,"I":1084700,"S":1223300,"T":1238300,"M":153600}}},{"n":"Smart Hybrid Zeta 1.5L 5MT","g":"Petrol","c":{"D":{"x":1400399.99,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1355399.99,"I":1280399.99,"S":1413999.99,"T":1428999.99,"M":148600},"M":{"x":1384999.99,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1339999.99,"I":1264999.99,"S":1398599.99,"T":1413599.99,"M":148600}}},{"n":"Smart Hybrid Alpha 1.5L 5MT","g":"Petrol","c":{"D":{"x":1550100.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1505100.01,"I":1430100.01,"S":1563700.01,"T":1578700.01,"M":148600},"M":{"x":1534700.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1489700.01,"I":1414700.01,"S":1548300.01,"T":1563300.01,"M":148600}}},{"n":"Smart Hybrid Zeta (O) 1.5L 5MT","g":"Petrol","c":{"D":{"x":1404500.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1359500.01,"I":1284500.01,"S":1418100.01,"T":1433100.01,"M":148600},"M":{"x":1389100.01,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1344100.01,"I":1269100.01,"S":1402700.01,"T":1417700.01,"M":148600}}},{"n":"Smart Hybrid Alpha (O) 1.5L 5MT","g":"Petrol","c":{"D":{"x":1554100,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1509100,"I":1434100,"S":1567700,"T":1582700,"M":148600},"M":{"x":1538700,"A":30000,"B":75000,"C":15000,"E":10000,"F":35000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1493700,"I":1418700,"S":1552300,"T":1567300,"M":148600}}},{"n":"Delta CNG 1.5L 5MT","g":"CNG","c":{"M":{"x":1304700,"A":20000,"B":65000,"C":15000,"E":0,"F":25000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1269700,"I":1204700,"S":1328300,"T":1353300,"M":148600}}},{"n":"Zeta CNG 1.5L 5MT","g":"CNG","c":{"D":{"x":1480400,"A":10000,"B":65000,"C":15000,"E":0,"F":25000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1455400,"I":1390400,"S":1504000,"T":1529000,"M":138600},"M":{"x":1465000,"A":10000,"B":65000,"C":15000,"E":0,"F":25000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1440000,"I":1375000,"S":1488600,"T":1513600,"M":138600}}}]},"Jimny":{"tag":"4x4 SUV","v":[{"n":"Zeta AllGrip Pro 1.5L 4AT","g":"Petrol","c":{"M":{"x":1375000,"A":35000,"B":0,"C":0,"E":30000,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":1340000,"I":1340000,"S":1378600,"T":1408600,"M":68600}}},{"n":"Alpha AllGrip Pro 1.5L 4AT","g":"Petrol","c":{"D":{"x":1477100,"A":35000,"B":0,"C":0,"E":30000,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":1442100,"I":1442100,"S":1480700,"T":1510700,"M":68600},"M":{"x":1461700,"A":35000,"B":0,"C":0,"E":30000,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":1426700,"I":1426700,"S":1465300,"T":1495300,"M":68600}}},{"n":"Zeta AllGrip Pro 1.5L 5MT","g":"Petrol","c":{"M":{"x":1269000,"A":35000,"B":0,"C":0,"E":30000,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":1234000,"I":1234000,"S":1272600,"T":1302600,"M":68600}}},{"n":"Alpha AllGrip Pro 1.5L 5MT","g":"Petrol","c":{"D":{"x":1371100,"A":35000,"B":0,"C":0,"E":30000,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":1336100,"I":1336100,"S":1374700,"T":1404700,"M":68600},"M":{"x":1355700,"A":35000,"B":0,"C":0,"E":30000,"F":0,"G":0,"J":30000,"K":30000,"L":3600,"H":1320700,"I":1320700,"S":1359300,"T":1389300,"M":68600}}}]},"Invicto":{"tag":"Premium MPV","v":[{"n":"Strong Hybrid Zeta+ 2.0L CVT 7-Seater","g":"Strong Hybrid","c":{"M":{"x":2527399.99,"A":0,"B":80000,"C":15000,"E":0,"F":40000,"G":0,"J":30000,"K":50000,"L":3600,"H":2512399.99,"I":2432399.99,"S":2560999.99,"T":2570999.99,"M":138600}}},{"n":"Strong Hybrid Alpha+ 2.0L CVT 7-Seater","g":"Strong Hybrid","c":{"M":{"x":2895499.61,"A":0,"B":80000,"C":15000,"E":0,"F":40000,"G":0,"J":30000,"K":50000,"L":3600,"H":2880499.61,"I":2800499.61,"S":2929099.61,"T":2939099.61,"M":138600}}},{"n":"Strong Hybrid Zeta+ 2.0L CVT 8-Seater","g":"Strong Hybrid","c":{"M":{"x":2562300.01,"A":0,"B":80000,"C":15000,"E":0,"F":40000,"G":0,"J":30000,"K":50000,"L":3600,"H":2547300.01,"I":2467300.01,"S":2595900.01,"T":2605900.01,"M":138600}}}]},"XL6":{"tag":"Premium MPV","v":[{"n":"Smart Hybrid Zeta 1.5L 6AT","g":"Petrol","c":{"M":{"x":1302300.01,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1261300.01,"I":1231300.01,"S":1315900.01,"T":1345900.01,"M":114600}}},{"n":"Smart Hybrid Alpha 1.5L 6AT","g":"Petrol","c":{"M":{"x":1398800,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1357800,"I":1327800,"S":1412400,"T":1442400,"M":114600}}},{"n":"Smart Hybrid Alpha+ 1.5L 6AT","g":"Petrol","c":{"D":{"x":1472499.99,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1431499.99,"I":1401499.99,"S":1486099.99,"T":1516099.99,"M":114600},"M":{"x":1457099.99,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1416099.99,"I":1386099.99,"S":1470699.99,"T":1500699.99,"M":114600}}},{"n":"Smart Hybrid Zeta 1.5L 5MT","g":"Petrol","c":{"M":{"x":1167299.99,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1126299.99,"I":1096299.99,"S":1180899.99,"T":1210899.99,"M":114600}}},{"n":"Smart Hybrid Alpha 1.5L 5MT","g":"Petrol","c":{"M":{"x":1263800.01,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1222800.01,"I":1192800.01,"S":1277400.01,"T":1307400.01,"M":114600}}},{"n":"Smart Hybrid Alpha+ 1.5L 5MT","g":"Petrol","c":{"D":{"x":1337500,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1296500,"I":1266500,"S":1351100,"T":1381100,"M":114600},"M":{"x":1322100,"A":31000,"B":30000,"C":10000,"E":10000,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1281100,"I":1251100,"S":1335700,"T":1365700,"M":114600}}},{"n":"Zeta CNG 1.5L 5MT","g":"CNG","c":{"M":{"x":1265800,"A":20000,"B":30000,"C":10000,"E":0,"F":20000,"G":10000,"J":30000,"K":50000,"L":3600,"H":1235800,"I":1205800,"S":1289400,"T":1319400,"M":113600}}}]},"e Vitara":{"tag":"Electric SUV","v":[{"n":"Delta 49 kWh","g":"Electric","c":{"M":{"x":1618999.97,"A":100000,"B":50000,"C":0,"E":0,"F":20000,"G":0,"J":30000,"K":50000,"L":3600,"H":1518999.97,"I":1468999.97,"S":1652599.97,"T":1682599.97,"M":213600}}},{"n":"Zeta 61 kWh","g":"Electric","c":{"M":{"x":1793999.97,"A":100000,"B":50000,"C":0,"E":0,"F":20000,"G":0,"J":30000,"K":50000,"L":3600,"H":1693999.97,"I":1643999.97,"S":1827599.97,"T":1857599.97,"M":213600}}},{"n":"Alpha 61 kWh","g":"Electric","c":{"D":{"x":2020999.97,"A":100000,"B":50000,"C":0,"E":0,"F":20000,"G":0,"J":30000,"K":50000,"L":3600,"H":1920999.97,"I":1870999.97,"S":2054599.97,"T":2084599.97,"M":213600},"M":{"x":1998999.97,"A":100000,"B":50000,"C":0,"E":0,"F":20000,"G":0,"J":30000,"K":50000,"L":3600,"H":1898999.97,"I":1848999.97,"S":2032599.97,"T":2062599.97,"M":213600}}}]}};
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const $=id=>document.getElementById(id);
+let sm=null,sv=null,sc=null,tab="ex";
+
+function colors(v){return Object.keys(v.c)}
+function drawModels(){
+  $("models").innerHTML=Object.keys(MODELS).map(m=>`<button class="tile${m===sm?" sel":""}" data-m="${m}">${m}<small>${MODELS[m].tag}</small></button>`).join("");
+  $("models").querySelectorAll("button").forEach(b=>b.onclick=()=>{sm=b.dataset.m;sv=null;sc=null;if(MODELS[sm].v.length===1)pickV(0);drawAll();});
+}
+function pickV(i){sv=i;const cs=colors(MODELS[sm].v[i]);sc=cs.length===1?cs[0]:null}
+function drawVariants(){
+  if(!sm){$("variants").innerHTML='<div class="hint">Select a car first.</div>';return}
+  let h="",last=null;
+  MODELS[sm].v.forEach((x,i)=>{
+    if(x.g!==last){if(last!==null)h+="</div>";h+=`<div class="gh">${x.g.toUpperCase()}</div><div class="tiles vt">`;last=x.g}
+    h+=`<button class="tile v${i===sv?" sel":""}" data-i="${i}">${x.n}</button>`;
+  });
+  $("variants").innerHTML=h+"</div>";
+  $("variants").querySelectorAll("button").forEach(b=>b.onclick=()=>{pickV(+b.dataset.i);drawAll();scrollTo2()});
+}
+function drawColors(){
+  const v=sm!==null&&sv!==null?MODELS[sm].v[sv]:null;
+  const need=v&&colors(v).length>1;
+  $("colorCard").classList.toggle("hidden",!need);
+  if(!need)return;
+  $("colors").innerHTML=colors(v).map(c=>`<button class="tile${c===sc?" sel":""}" data-c="${c}">${COLOR_NAME[c]}<small>${inr(v.c[c].x)} ex-showroom</small></button>`).join("");
+  $("colors").querySelectorAll("button").forEach(b=>b.onclick=()=>{sc=b.dataset.c;drawAll();scrollTo2()});
+}
+function scrollTo2(){setTimeout(()=>{const t=sc?$("result"):$("colorCard");t.scrollIntoView({behavior:"smooth",block:"start"})},50)}
+function drawResult(){
+  if(sm===null||sv===null||sc===null){$("result").classList.add("hidden");return}
+  const v=MODELS[sm].v[sv],x=v.c[sc],ex=tab==="ex";
+  $("result").classList.remove("hidden");
+  $("tabEx").classList.toggle("on",ex);$("tabNo").classList.toggle("on",!ex);
+  $("tabEx").setAttribute("aria-selected",ex);$("tabNo").setAttribute("aria-selected",!ex);
+  const exB=ex?x.B:0,janF=ex?x.F:0;
+  const D=x.A+exB+x.C,Hj=x.E+janF+x.G,red=D-Hj;
+  const total=ex?x.M:x.S-x.H;
+  $("mTotal").textContent=inr(total);
+  $("mName").textContent=sm+" · "+v.n+(colors(v).length>1?" · "+COLOR_NAME[sc]:"")+(ex?" · with exchange":" · without exchange");
+  $("cmpH").textContent="Dec'26 vs Jan'27 offers · "+(ex?"with":"without")+" exchange";
+  const tr=(l,a,b,c)=>`<tr class="${c||""}"><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
+  const dash="—";
+  let h='<tr><th></th><th class="d">Dec\'26</th><th class="j">Jan\'27</th></tr>';
+  h+=tr("Ex-showroom price",inr(x.x),inr(x.x+x.J));
+  h+=tr("Consumer offer",inr(x.A),inr(x.E));
+  if(ex)h+=tr("Exchange offer (additional / smart / upgrade / scrappage)",inr(x.B),inr(x.F));
+  h+=tr("Key corporate offers",inr(x.C),inr(x.G));
+  h+=tr("Total offer",inr(D),inr(Hj),"sum");
+  if(ex)h+=tr("Exchange value reduction",dash,"+ "+inr(x.K));
+  h+=tr("Registration increase",dash,"+ "+inr(x.L));
+  h+=tr("Effective price"+(ex?" (with exchange)":" (without exchange)"),inr(ex?x.I:x.H),inr(ex?x.T:x.S),"sum");
+  $("pt").innerHTML=h;
+  const row=(l,val,c)=>`<div class="row ${c||""}"><span>${l}</span><b>${val}</b></div>`;
+  const nm=sm+" "+v.n+(colors(v).length>1?" ("+COLOR_NAME[sc]+")":"");
+  const msg=["🚗 *December Ki Deal*","NEXA Rajasthan","","*"+nm+"*","Ex-showroom: "+inr(x.x),"Dec'26 offer"+(ex?" (with exchange)":" (without exchange)")+": "+inr(D),"Effective price Dec'26: "+inr(ex?x.I:x.H),"Effective price Jan'27*: "+inr(ex?x.T:x.S),"✅ *Savings if you buy in December: "+inr(total)+"*","","⏳ Offers end 31 Dec","*Jan figures tentative","Details: "+PAGE_URL].join("\n");
+  $("msgPrev").textContent=msg;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+  $("janRows").innerHTML=row("Offers reduce by",inr(red))+row("Expected price increase",inr(x.J))+(ex?row("Expected drop in exchange value",inr(x.K)):"")+row("Expected rise in registration cost",inr(x.L))+row("Total savings in December",inr(total),"sum");
+}
+function drawTable(){
+  let h="<tr><th>Variant</th><th>Colour</th><th>Ex-showroom</th><th>Dec offer</th><th>Dec price (w/ exch.)</th><th>Jan price (w/ exch.)</th><th>Total saving</th></tr>";
+  for(const m in MODELS){
+    h+=`<tr class="mh"><td colspan="7">${m}</td></tr>`;
+    MODELS[m].v.forEach(v=>colors(v).forEach(c=>{const x=v.c[c];h+=`<tr><td>${v.n}</td><td>${colors(v).length>1?COLOR_NAME[c]:"—"}</td><td>${inr(x.x)}</td><td>${inr(x.A+x.B+x.C)}</td><td>${inr(x.I)}</td><td>${inr(x.T)}</td><td><b>${inr(x.M)}</b></td></tr>`}));
+  }
+  $("qt").innerHTML=h;
+}
+$("cp").onclick=async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("msgPrev").textContent);b.textContent="Copied ✓"}catch(e){b.textContent="Select and copy the text below"}setTimeout(()=>{b.textContent="Copy message"},2500)};
+function setTab(k){tab=k;drawAll()}
+$("tabEx").onclick=()=>setTab("ex");$("tabNo").onclick=()=>setTab("no");
+function drawAll(){drawModels();drawVariants();drawColors();drawResult();try{window.claude?.hot?.snapshot(()=>({sm,sv,sc,tab}))}catch(e){}}
+function tick(){
+  let s=Math.max(0,Math.floor((DEADLINE-new Date())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  const p=n=>String(n).padStart(2,"0");
+  $("td").textContent=p(d);$("th").textContent=p(h);$("tm").textContent=p(m);$("ts").textContent=p(s);
+}
+function start(d){
+  if(d&&(d.tab==="ex"||d.tab==="no"))tab=d.tab;
+  if(d&&d.sm&&MODELS[d.sm]){sm=d.sm;const v=MODELS[sm].v[d.sv];if(v){sv=d.sv;sc=v.c[d.sc]?d.sc:(colors(v).length===1?colors(v)[0]:null)}}
+  drawTable();drawAll();tick();setInterval(tick,1000);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start({});
+</script>
+</body>
+</html>
